@@ -53,5 +53,21 @@ class DatabaseSeeder extends Seeder
         foreach ($departments as $dept) {
             \App\Models\Department::create(['name' => $dept]);
         }
+
+        // Seeding Documents (50 data dummy)
+        $typeIds = \App\Models\DocumentType::pluck('id')->toArray();
+        $deptIds = \App\Models\Department::pluck('id')->toArray();
+
+        for ($i = 1; $i <= 50; $i++) {
+            \App\Models\Document::create([
+                'document_number' => 'ND-' . date('Y') . '-' . str_pad($i, 4, '0', STR_PAD_LEFT),
+                'title' => 'Naskah Dinas Contoh ' . $i . ' Terkait Pengawasan Sektor',
+                'document_date' => now()->subDays(rand(1, 60))->format('Y-m-d'),
+                'document_type_id' => $typeIds[array_rand($typeIds)],
+                'department_id' => $deptIds[array_rand($deptIds)],
+                'file_path' => 'documents/dummy.pdf',
+                'uploaded_by' => $admin->id,
+            ]);
+        }
     }
 }
