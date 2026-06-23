@@ -23,7 +23,7 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <GuestLayout>
-            <Head title="Log in" />
+            <Head title="Masuk" />
 
             {status && (
                 <div className="mb-4 text-sm font-medium text-green-600">
@@ -33,7 +33,7 @@ export default function Login({ status, canResetPassword }) {
 
             <form onSubmit={submit}>
                 <div>
-                    <InputLabel htmlFor="email" value="Email" />
+                    <InputLabel htmlFor="email" value="Alamat Email" className="text-lg font-bold text-[#005EAA]" />
 
                     <TextInput
                         id="email"
@@ -49,8 +49,8 @@ export default function Login({ status, canResetPassword }) {
                     <InputError message={errors.email} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
+                <div className="mt-6">
+                    <InputLabel htmlFor="password" value="Kata Sandi" className="text-lg font-bold text-[#005EAA]" />
 
                     <TextInput
                         id="password"
@@ -74,25 +74,25 @@ export default function Login({ status, canResetPassword }) {
                                 setData('remember', e.target.checked)
                             }
                         />
-                        <span className="ms-2 text-sm text-gray-600">
-                            Remember me
+                        <span className="ms-2 text-base font-semibold text-gray-700">
+                            Ingat Saya
                         </span>
                     </label>
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
+                <div className="mt-8 flex flex-col items-center justify-center space-y-4">
+                    <PrimaryButton className="w-full justify-center py-3 text-lg font-bold bg-[#005EAA] hover:bg-[#004A87]" disabled={processing}>
+                        MASUK
+                    </PrimaryButton>
+                    
                     {canResetPassword && (
                         <Link
                             href={route('password.request')}
-                            className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            className="text-base text-blue-600 font-semibold underline hover:text-blue-800"
                         >
-                            Forgot your password?
+                            Lupa Kata Sandi?
                         </Link>
                     )}
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Log in
-                    </PrimaryButton>
                 </div>
             </form>
         </GuestLayout>
